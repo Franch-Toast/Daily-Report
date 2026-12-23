@@ -1,49 +1,52 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { loadInteraction } from '../lib/issues';
+import theme from '../styles/theme.css?raw';
+import controls from '../styles/interaction.css?raw';
 
 type Experiment = Extract<CollectionEntry<'issues'>['data']['experiment'], { kind: 'html' }>;
 interface Props {
   date: string;
+  anchor: string;
+  blockId?: string;
   experiment: Experiment;
 }
 
-const { date, experiment } = Astro.props;
-const fragment = await loadInteraction(date);
+const { date, anchor, blockId, experiment } = Astro.props;
+const { html, css, js, data } = await loadInteraction(date, blockId);
 const document = `<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: #202922; background: #faf9f3; font: 16px/1.6 system-ui, sans-serif; }
-    .interaction-content { display: flow-root; padding: 1rem; }
-    img, canvas, svg, video { max-width: 100%; }
-    button, select, input { font: inherit; }
-    :focus-visible { outline: 2px solid #284a38; outline-offset: 3px; }
-  </style>
+  <style>${theme}
+${controls}</style>
+  ${css ? `<style>${css}</style>` : ''}
 </head>
 <body>
-  <main class="interaction-content">${fragment}</main>
+  ${data ? `<script type="application/json" id="block-data">${data}</script>` : ''}
+  <main class="interaction-content">${html}</main>
+  ${js ? `<script>${js}</script>` : ''}
   <script>
-    const content = document.querySelector('.interaction-content');
-    const reportSize = () => parent.postMessage({
-      type: 'boundary-notes-interaction-size',
-      height: Math.ceil(content.getBoundingClientRect().height)
-    }, '*');
-    addEventListener('message', (event) => {
-      if (event.source === parent && event.data === 'boundary-notes-measure') reportSize();
-    });
-    new ResizeObserver(reportSize).observe(content);
-    reportSize();
+    (() => {
+      const content = document.querySelector('.interaction-content');
+      const reportSize = () => parent.postMessage({
+        type: 'boundary-notes-interaction-size',
+        height: Math.ceil(content.getBoundingClientRect().height)
+      }, '*');
+      addEventListener('message', (event) => {
+        if (event.source === parent && event.data === 'boundary-notes-measure') reportSize();
+      });
+      new ResizeObserver(reportSize).observe(content);
+      reportSize();
+    })();
   </script>
 </body>
 </html>`;
 ---
-<section class="experiment" id="experiment" aria-labelledby="experiment-title">
-  <h2 id="experiment-title">{experiment.title}</h2>
+<section class="experiment" id={anchor} aria-labelledby={`${anchor}-title`}>
+  <h2 id={`${anchor}-title`}>{experiment.title}</h2>
   <p>{experiment.prompt}</p>
   <template data-interaction>
     <iframe

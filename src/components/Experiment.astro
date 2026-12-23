@@ -2,28 +2,29 @@
 import type { CollectionEntry } from 'astro:content';
 import Picture from './Picture.astro';
 
-type Experiment = Exclude<CollectionEntry<'issues'>['data']['experiment'], { kind: 'html' }>;
+type Experiment = Exclude<NonNullable<CollectionEntry<'issues'>['data']['experiment']>, { kind: 'html' }>;
 interface Props {
   date: string;
+  anchor: string;
   experiment: Experiment;
 }
-const { date, experiment } = Astro.props;
+const { date, anchor, experiment } = Astro.props;
 ---
-<section class="experiment" data-experiment id="experiment" aria-labelledby="experiment-title">
-  <h2 id="experiment-title">{experiment.title}</h2>
+<section class="experiment" data-experiment id={anchor} aria-labelledby={`${anchor}-title`}>
+  <h2 id={`${anchor}-title`}>{experiment.title}</h2>
   <p>{experiment.prompt}</p>
   <fieldset class="conditions" hidden>
     <legend class="sr-only">选择实验条件</legend>
     {experiment.states.map((state, index) => (
       <label>
-        <input type="radio" name="experiment-condition" value={index} checked={index === 0} aria-controls={`condition-${index}`} />
+        <input type="radio" name={`${anchor}-condition`} value={index} checked={index === 0} aria-controls={`${anchor}-condition-${index}`} />
         <span>{state.label}</span>
       </label>
     ))}
   </fieldset>
   <div class="conditions-result" aria-live="polite">
     {experiment.states.map((state, index) => (
-      <section data-condition={index} id={`condition-${index}`}>
+      <section data-condition={index} id={`${anchor}-condition-${index}`}>
         <h3>{state.label}</h3>
         {state.image && <Picture date={date} picture={state.image} class="experiment-image" />}
         {experiment.kind === 'bars' && (

@@ -68,7 +68,11 @@ const html = z.object({
   explanation: text,
 }).strict();
 
-const experiment = z.discriminatedUnion('kind', [comparison, bars, html]).superRefine((value, ctx) => {
+const experimentKinds = [comparison, bars, html] as const;
+const figure = z.object({ kind: z.literal('figure'), image: picture }).strict();
+const note = z.object({ kind: z.literal('note'), title: line, text }).strict();
+
+function refineExperiment(value: z.infer<(typeof experimentKinds)[number]>, ctx: z.RefinementCtx) {
   if (value.kind === 'html') return;
   const labels = value.states.map((state) => state.label);
   if (new Set(labels).size !== labels.length) {
@@ -84,6 +88,11 @@ const experiment = z.discriminatedUnion('kind', [comparison, bars, html]).superR
       }
     });
   }
+}
+
+const experiment = z.discriminatedUnion('kind', experimentKinds).superRefine(refineExperiment);
+const block = z.discriminatedUnion('kind', [...experimentKinds, figure, note]).superRefine((value, ctx) => {
+  if (value.kind !== 'figure' && value.kind !== 'note') refineExperiment(value, ctx);
 });
 
 const issues = defineCollection({
@@ -97,9 +106,13 @@ const issues = defineCollection({
     conceptId: id,
     cover: picture,
     sources: z.array(z.object({ title: line, url: httpsUrl }).strict()).min(1),
-    experiment,
+    experiment: experiment.optional(),
+    blocks: z.record(id, block).optional(),
     quiz: z.tuple([question, question, question]),
-  }).strict(),
+  }).strict().refine(
+    ({ experiment, blocks }) => !experiment || !blocks,
+    '请使用 blocks 或原有的 experiment 字段',
+  ),
 });
 
 export const collections = { issues };

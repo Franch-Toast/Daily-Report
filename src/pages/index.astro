@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
-import { listIssues } from '../lib/issues';
+import { composeIssue, listIssues } from '../lib/issues';
 import { formatDate, imagePath, issuePath, sitePath } from '../lib/paths';
 
 const [latest, ...previous] = await listIssues();
 const { data } = latest;
 const latestPath = issuePath(data.date);
+const { firstExperiment } = composeIssue(latest);
+const feature = firstExperiment?.kind === 'block' ? firstExperiment.block : data.experiment;
 ---
 <Base section="today" description={data.summary} image={imagePath(data.date, data.cover.file)}>
   <section class="home-feature" aria-labelledby="feature-title">
@@ -24,10 +26,12 @@ const latestPath = issuePath(data.date);
   </section>
 
   <nav class="feature-guide" aria-label="本期导览">
-    <a href={`${latestPath}#experiment`}>
-      <span>动手试试</span>
-      <strong>{data.experiment.title}</strong>
-    </a>
+    {feature && 'title' in feature && (
+      <a href={`${latestPath}#experiment`}>
+        <span>动手试试</span>
+        <strong>{feature.title}</strong>
+      </a>
+    )}
     <a href={`${latestPath}#reading`}>
       <span>读懂概念</span>
       <strong>{data.concept}</strong>

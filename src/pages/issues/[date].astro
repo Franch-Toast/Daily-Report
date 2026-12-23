@@ -1,12 +1,12 @@
 ---
 import { render } from 'astro:content';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Experiment from '../../components/Experiment.astro';
-import InteractiveExperiment from '../../components/InteractiveExperiment.astro';
+import ArticleBlock from '../../components/ArticleBlock.astro';
 import Picture from '../../components/Picture.astro';
 import Quiz from '../../components/Quiz.astro';
-import { listIssues } from '../../lib/issues';
+import { composeIssue, listIssues } from '../../lib/issues';
 import { formatFullDate, imagePath, issuePath, sitePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
@@ -25,6 +25,11 @@ interface Props {
 const { issue, previous } = Astro.props;
 const { data } = issue;
 const { Content } = await render(issue);
+// 保留 Astro 已解析的 Markdown 图片，再把正文分段。
+const renderedBody = data.blocks && issue.rendered?.metadata?.imagePaths?.length
+  ? await (await AstroContainer.create()).renderToString(Content)
+  : undefined;
+const { parts, firstExperiment } = composeIssue(issue, renderedBody);
 ---
 <Base title={data.title} section="today" description={data.summary} image={imagePath(data.date, data.cover.file)}>
   <meta slot="head" name="publication-revision" content={process.env.GITHUB_SHA ?? 'local'} />
@@ -39,10 +44,17 @@ const { Content } = await render(issue);
     </header>
     <Picture date={data.date} picture={data.cover} class="article-cover" eager />
     <div class="reading-column">
-      {data.experiment.kind === 'html'
-        ? <InteractiveExperiment date={data.date} experiment={data.experiment} />
-        : <Experiment date={data.date} experiment={data.experiment} />}
-      <div class="prose" id="reading"><Content /></div>
+      {data.experiment && <ArticleBlock date={data.date} block={data.experiment} />}
+      <div class="prose" id="reading">
+        {parts.length === 1 ? <Content /> : parts.map((part) => part.kind === 'body'
+          ? <Fragment set:html={part.html} />
+          : <ArticleBlock
+              date={data.date}
+              block={part.block}
+              blockId={part.id}
+              firstExperiment={part === firstExperiment}
+            />)}
+      </div>
       <section class="references" aria-labelledby="references-title">
         <h2 id="references-title">参考来源</h2>
         <ul>{data.sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>

@@ -18,4 +18,4 @@ try {
   process.exit(1);
 }
 await mkdir(new URL(`../public/images/${date}/`, import.meta.url), { recursive: true });
-console.log(`已创建 src/content/issues/${date}.md，请补正文、来源和自测，另写 src/content/interactions/${date}.html，并提供 public/images/${date}/cover.webp`);
+console.log(`已创建 src/content/issues/${date}.md，请补正文、来源、自测和 public/images/${date}/cover.webp；内容块写法见 docs/PUBLISHING.md`);

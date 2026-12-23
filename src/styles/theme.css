@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  --paper: #faf8f1;
+  --ink: #202922;
+  --muted: #546056;
+  --green: #284a38;
+  --line: #d9d9cc;
+  --wash: #eef1e8;
+  --strong-line: #bdc9ba;
+  --radius: 6px;
+  --space: 1rem;
+  --serif: 'Noto Serif SC Variable', 'Songti SC', 'SimSun', serif;
+  --sans: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}

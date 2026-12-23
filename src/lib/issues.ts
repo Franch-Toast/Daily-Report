@@ -1,5 +1,18 @@
 import { access, readFile } from 'node:fs/promises';
 import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { splitIssueBody } from './inline-blocks.mjs';
+
+export function composeIssue(issue: CollectionEntry<'issues'>, html = issue.rendered?.html ?? '') {
+  const blocks = issue.data.blocks ?? {};
+  const parts = splitIssueBody(html, Object.keys(blocks), issue.data.date).map((part) =>
+    part.kind === 'body' ? part : { ...part, block: blocks[part.id] },
+  );
+  const firstExperiment = parts.find((part) =>
+    part.kind === 'block' && part.block.kind !== 'figure' && part.block.kind !== 'note',
+  );
+  return { parts, firstExperiment };
+}
 
 export async function listIssues() {
   const issues = await getCollection('issues');
@@ -18,11 +31,15 @@ export async function listIssues() {
     concepts.add(data.conceptId);
 
     const pictures = [data.cover];
-    if (data.experiment.kind === 'html') {
-      await loadInteraction(data.date);
-    } else {
-      pictures.push(...data.experiment.states.flatMap(({ image }) => image ? [image] : []));
+    const blocks = data.blocks ? Object.entries(data.blocks) : [];
+    for (const [blockId, block] of blocks) {
+      if (block.kind === 'figure') {
+        pictures.push(block.image);
+      } else if (block.kind !== 'note') {
+        pictures.push(...await experimentPictures(data.date, block, blockId));
+      }
     }
+    if (data.experiment) pictures.push(...await experimentPictures(data.date, data.experiment));
     for (const picture of pictures) {
       const path = `public/images/${data.date}/${picture.file}`;
       try {
@@ -35,15 +52,45 @@ export async function listIssues() {
   return issues.sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
-export async function loadInteraction(date: string) {
-  const path = `src/content/interactions/${date}.html`;
-  let fragment: string;
+type Experiment = NonNullable<CollectionEntry<'issues'>['data']['experiment']>;
+
+async function experimentPictures(date: string, experiment: Experiment, blockId?: string) {
+  if (experiment.kind === 'html') {
+    await loadInteraction(date, blockId);
+    return [];
+  }
+  return experiment.states.flatMap(({ image }) => image ? [image] : []);
+}
+
+export async function loadInteraction(date: string, blockId?: string) {
+  const root = `src/content/interactions/${date}`;
+  const directory = `${root}/${blockId}`;
+  const path = blockId ? `${directory}/index.html` : `${root}.html`;
+  let html: string;
   try {
-    fragment = await readFile(path, 'utf8');
+    html = await readFile(path, 'utf8');
   } catch (error) {
     throw new Error(`无法读取本期互动：${path}`, { cause: error });
   }
+  if (!html.trim()) throw new Error(`本期互动为空：${path}`);
+  if (!blockId) return { html, css: '', js: '', data: '' };
 
-  if (!fragment.trim()) throw new Error(`本期互动为空：${path}`);
-  return fragment;
+  const [css, js, data] = await Promise.all(['style.css', 'script.js', 'data.json'].map(async (name) => {
+    try {
+      return await readFile(`${directory}/${name}`, 'utf8');
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return '';
+      throw error;
+    }
+  }));
+  try {
+    return {
+      html,
+      css,
+      js,
+      data: data ? JSON.stringify(JSON.parse(data)).replaceAll('<', '\\u003c') : '',
+    };
+  } catch (error) {
+    throw new Error(`互动数据不是有效 JSON：${directory}/data.json`, { cause: error });
+  }
 }

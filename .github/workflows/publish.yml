@@ -5,11 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      notify_date:
-        description: '补发微信时填写当期日期（YYYY-MM-DD）'
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -35,6 +30,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
       - run: npm ci
+      - run: npm test
       - run: npm run check
       - run: npm run build
         env:
@@ -69,7 +65,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
@@ -78,10 +73,3 @@ jobs:
         run: node scripts/check-publication.mjs
         env:
           PUBLISHED_PAGE_URL: ${{ needs.deploy.outputs.page_url }}
-      - name: Notify WeChat of a new issue
-        if: github.event_name == 'push' || inputs.notify_date != ''
-        run: node scripts/notify-publication.mjs
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          NOTIFY_DATE: ${{ inputs.notify_date }}
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}

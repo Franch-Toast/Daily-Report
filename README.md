@@ -1,6 +1,6 @@
 # 边界手记
 
-一份按日归档的中文互动杂志。站点由 Astro 静态生成，包含今日首页、可搜索的往期和固定日期的独立文章页。内置三期样稿，分别讲空气透视、海岸线测量和冰的排水，两期使用独立编写的实验。
+一份按日归档的中文互动杂志。站点由 Astro 静态生成，包含今日首页、可搜索的往期和固定日期的独立文章页。内置三期样稿，分别讲空气透视、海岸线测量和冰的排水，展示图注、对照、柱状图、提示块和独立互动。
 
 ## 本地运行
 
@@ -12,6 +12,7 @@ npm run dev
 ```
 
 ```sh
+npm test
 npm run check
 npm run build
 npm run preview
@@ -30,26 +31,23 @@ PAGES_BASE_PATH=/boundary-notes npm run preview
 
 | 位置 | 用途 |
 | --- | --- |
-| `src/content/issues/YYYY-MM-DD.md` | 每日标题、导语、核心概念、引用、交互数据、自测和正文 |
-| `src/content/interactions/YYYY-MM-DD.html` | 本期可选的自定义 HTML、CSS 和 JavaScript 互动 |
+| `src/content/issues/YYYY-MM-DD.md` | 每日标题、导语、核心概念、引用、内容块、自测和正文 |
+| `src/content/interactions/YYYY-MM-DD/<块名>/` | 本期的自定义 HTML、CSS、JavaScript 和数据 |
 | `public/images/YYYY-MM-DD/` | 当天的封面和示意图 |
 | `src/components/` | 共用的图注、文章列表、交互和自测组件 |
 | `src/pages/` | 今日、往期、永久文章链接和部署验收索引 |
-| `.github/workflows/publish.yml` | 构建、部署、线上验收和可选微信通知 |
+| `.github/workflows/publish.yml` | 构建、部署和线上验收 |
 
 ```sh
 npm run new:issue -- YYYY-MM-DD
 ```
 
-文章格式和日常发布步骤见 [Muse 每日发刊 SOP](docs/MUSE-SOP.md)。图片应随当期内容一起提交，署名和原始出处由 frontmatter 提供。正文和互动分别保存在 Markdown 与隔离的 HTML 片段里，互动可随题材重新设计。三期样稿的图源在各自图注。
+文章格式和日常发布步骤见 [Agent 发刊 SOP](docs/PUBLISHING.md)。正文使用 Markdown，通过独立段落 `[[block:块名]]` 在对应位置插入图文和互动。自定义块在隔离的 iframe 内运行，使用站点的共享颜色、间距和默认控件样式。三期样稿的图源在各自图注。
 
-## 接入 GitHub 和微信
+## 接入 GitHub Pages
 
-1. 创建 GitHub 仓库，将此目录的初始文件提交到 `main`，配置 `origin` 后推送。在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。如果首次 push 早于 Pages 配置，可以在 **Actions → Build and publish magazine** 手动补跑一次部署。
-2. 给 Muse 设置此仓库的独立写入凭据，在它的云主机克隆项目。若使用 GitHub fine-grained token，授权范围可限定为这个仓库，给予 Contents 读写。只有需要从 Muse 查询私有仓库的运行状态时，才需要 Actions 读权限。先手动发布一篇，再用实际定时触发验证后台可以推送。给 Muse 的提示词在 SOP 文末。
-3. 可选接入个人微信。在 [Server 酱 Turbo](https://sct.ftqq.com/)绑定微信服务号，在仓库 **Settings → Secrets and variables → Actions** 新建 Secret `SERVERCHAN_SENDKEY`。发送时机是 `main` 新增最新一期并部署成功，且正式站点已经返回本次提交的文章页。手动运行默认只发布和验收。若确认需要补发，可在运行前填写最新一期的 `notify_date`。
-4. 在手机微信里点开一次实际通知，确认链接、封面、实验和答案可以使用。可以把 GitHub Pages 绑定到自己的域名，再做同样的手机验证。
+1. 将仓库推送到 GitHub，在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。首次设置后，可以在 **Actions → Build and publish magazine** 手动运行一次。
+2. 给负责发刊的 Agent 配置仓库写入权限。私有仓库中若要通过 CLI 查询工作流，还需要相应的 Actions 读取权限。
+3. Agent 按发刊 SOP 提交至 `main`，等待工作流构建、部署及线上验收后，确认当期永久链接与发布提交一致。
 
-普通 GitHub Pages 站点可被公开访问。文章、图片和图注按公开内容审阅。个人背景和凭据留在 Muse 记忆或凭据存储中。
-
-GitHub Actions 在成功部署之后，会再次检查 `publication.json` 和当期页面的提交标识。缺少微信 Secret 时，建站和线上校验照常进行。微信服务返回成功表示消息已受理，以手机实际收到为准。
+验收脚本会检查正式站的 `publication.json`、文章的日期路径和提交标识。普通 GitHub Pages 站点公开可访问，稿件和图片按公开内容审阅。

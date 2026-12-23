@@ -1,0 +1,20 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 var(--sans); }
+.interaction-content { display: flow-root; padding: var(--space); overflow-wrap: anywhere; }
+img, canvas, svg, video { max-width: 100%; }
+button, select, input { font: inherit; accent-color: var(--green); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+button, select {
+  min-height: 44px;
+  padding: .25rem .65rem;
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid var(--strong-line);
+  border-radius: var(--radius);
+}
+button { cursor: pointer; }
+button[aria-pressed='true'] { background: var(--green); border-color: var(--green); color: white; }
+input[type='range'] { min-height: 44px; margin: 0; }
+figure { margin: 0; }
+figcaption, .muted { color: var(--muted); font-size: .9rem; }
+output { color: var(--green); font-variant-numeric: tabular-nums; }

@@ -1,0 +1,5 @@
+.landscape { display: block; width: 100%; height: auto; aspect-ratio: 2.04; border-radius: 4px; }
+.haze-control { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; margin-top: .65rem; }
+.contrast { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .25rem 0 0; font-size: .86rem; }
+.contrast strong { font-variant-numeric: tabular-nums; }
+.haze-control input { grid-column: 1 / -1; width: 100%; }

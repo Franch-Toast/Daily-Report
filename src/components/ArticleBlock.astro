@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Experiment from './Experiment.astro';
+import InteractiveExperiment from './InteractiveExperiment.astro';
+import Picture from './Picture.astro';
+
+type Block = NonNullable<CollectionEntry<'issues'>['data']['blocks']>[string];
+interface Props {
+  block: Block;
+  date: string;
+  blockId?: string;
+  firstExperiment?: boolean;
+}
+
+const { block, date, blockId, firstExperiment } = Astro.props;
+const anchor = blockId ? `block-${blockId}` : 'experiment';
+---
+<div class="article-block" id={firstExperiment ? 'experiment' : undefined}>
+  {block.kind === 'figure' ? (
+    <Picture date={date} picture={block.image} class="article-figure" />
+  ) : block.kind === 'note' ? (
+    <aside class="article-note" id={anchor} aria-labelledby={`${anchor}-title`}>
+      <h2 id={`${anchor}-title`}>{block.title}</h2>
+      <p>{block.text}</p>
+    </aside>
+  ) : block.kind === 'html' ? (
+    <InteractiveExperiment date={date} anchor={anchor} blockId={blockId} experiment={block} />
+  ) : (
+    <Experiment date={date} anchor={anchor} experiment={block} />
+  )}
+</div>

@@ -1,0 +1,3 @@
+.light-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .65rem; }
+.silhouette { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+#lighting-result { margin: .55rem 0 0; }
