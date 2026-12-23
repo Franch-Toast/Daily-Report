@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  quiz: CollectionEntry<'issues'>['data']['quiz'];
+}
+const { quiz } = Astro.props;
+---
+<section class="quiz" id="self-check" aria-labelledby="quiz-title">
+  <h2 id="quiz-title">三道自测题</h2>
+  <ol class="quiz-list">
+    {quiz.map((question, index) => (
+      <li data-question>
+        <fieldset>
+          <legend>{question.prompt}</legend>
+          <div class="options">
+            {question.options.map((option, optionIndex) => (
+              <label>
+                <input type="radio" name={`quiz-${index}`} value={optionIndex} />
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <details data-answer={question.options.indexOf(question.answer)}>
+          <summary>查看答案</summary>
+          <p class="quiz-feedback" data-feedback aria-live="polite" hidden></p>
+          <p><strong>正确答案</strong>　{question.answer}</p>
+          <p>{question.explanation}</p>
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  for (const question of document.querySelectorAll('[data-question]')) {
+    const answer = question.querySelector<HTMLDetailsElement>('details[data-answer]');
+    const feedback = question.querySelector<HTMLElement>('[data-feedback]');
+    if (!answer || !feedback) continue;
+
+    const update = () => {
+      const choice = question.querySelector<HTMLInputElement>('input:checked');
+      feedback.hidden = !answer.open || !choice;
+      if (choice) {
+        const correct = choice.value === answer.dataset.answer;
+        feedback.textContent = correct ? '答对了。' : '这题可以再想一想。';
+        feedback.dataset.correct = String(correct);
+      }
+    };
+    question.addEventListener('change', update);
+    answer.addEventListener('toggle', update);
+    update();
+  }
+</script>

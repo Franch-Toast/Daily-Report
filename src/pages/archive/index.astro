@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import IssueList from '../../components/IssueList.astro';
+import { listIssues } from '../../lib/issues';
+
+const issues = await listIssues();
+---
+<Base section="archive" title="往期">
+  <section class="archive" aria-labelledby="archive-title">
+    <div class="section-heading">
+      <h1 id="archive-title">往期</h1>
+      <label class="search" hidden>
+        <span class="sr-only">按标题、概念或日期搜索</span>
+        <input type="search" placeholder="搜索标题、概念或日期" />
+      </label>
+    </div>
+    <p class="search-empty" role="status" hidden>没有找到符合条件的文章。</p>
+    <IssueList issues={issues} />
+  </section>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('.search input');
+  const label = search?.closest('label');
+  const items = document.querySelectorAll<HTMLElement>('[data-issue-list] [data-keywords]');
+  const empty = document.querySelector<HTMLElement>('.search-empty');
+
+  const filter = () => {
+    const query = search?.value.trim().toLocaleLowerCase() ?? '';
+    let found = false;
+    for (const item of items) {
+      item.hidden = !(item.dataset.keywords ?? '').toLocaleLowerCase().includes(query);
+      found ||= !item.hidden;
+    }
+    if (empty) empty.hidden = found;
+  };
+  search?.addEventListener('input', filter);
+  filter();
+  if (label) label.hidden = false;
+</script>

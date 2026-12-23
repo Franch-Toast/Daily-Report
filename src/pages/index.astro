@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import { listIssues } from '../lib/issues';
+import { formatDate, imagePath, issuePath, sitePath } from '../lib/paths';
+
+const [latest, ...previous] = await listIssues();
+const { data } = latest;
+const latestPath = issuePath(data.date);
+---
+<Base section="today" description={data.summary} image={imagePath(data.date, data.cover.file)}>
+  <section class="home-feature" aria-labelledby="feature-title">
+    <div class="feature-copy">
+      <div class="meta">
+        <span>今日文章</span>
+        <time datetime={data.date}>{formatDate(data.date)}</time>
+        <span>{data.subject}</span>
+      </div>
+      <h1 id="feature-title">{data.title}</h1>
+      <p>{data.summary}</p>
+      <a class="read-button" href={latestPath}>阅读今日文章 <span aria-hidden="true">→</span></a>
+    </div>
+    <Picture date={data.date} picture={data.cover} class="feature-figure" eager />
+  </section>
+
+  <nav class="feature-guide" aria-label="本期导览">
+    <a href={`${latestPath}#experiment`}>
+      <span>动手试试</span>
+      <strong>{data.experiment.title}</strong>
+    </a>
+    <a href={`${latestPath}#reading`}>
+      <span>读懂概念</span>
+      <strong>{data.concept}</strong>
+    </a>
+    <a href={`${latestPath}#self-check`}>
+      <span>检验理解</span>
+      <strong>三道自测题</strong>
+    </a>
+  </nav>
+
+  {previous.length > 0 && (
+    <section class="recent" aria-labelledby="recent-title">
+      <div class="section-heading">
+        <h2 id="recent-title">回看往期</h2>
+        <a href={sitePath('archive/')}>浏览全部 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="issue-shelf">
+        {previous.slice(0, 3).map(({ data: earlier }) => (
+          <a class="issue-card" href={issuePath(earlier.date)}>
+            <img src={imagePath(earlier.date, earlier.cover.file)} alt={earlier.cover.alt} loading="lazy" />
+            <div class="meta">
+              <time datetime={earlier.date}>{formatDate(earlier.date)}</time>
+              <span>{earlier.subject}</span>
+            </div>
+            <h3>{earlier.title}</h3>
+            <p>{earlier.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

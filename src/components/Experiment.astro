@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Picture from './Picture.astro';
+
+type Experiment = Exclude<CollectionEntry<'issues'>['data']['experiment'], { kind: 'html' }>;
+interface Props {
+  date: string;
+  experiment: Experiment;
+}
+const { date, experiment } = Astro.props;
+---
+<section class="experiment" data-experiment id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">{experiment.title}</h2>
+  <p>{experiment.prompt}</p>
+  <fieldset class="conditions" hidden>
+    <legend class="sr-only">选择实验条件</legend>
+    {experiment.states.map((state, index) => (
+      <label>
+        <input type="radio" name="experiment-condition" value={index} checked={index === 0} aria-controls={`condition-${index}`} />
+        <span>{state.label}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="conditions-result" aria-live="polite">
+    {experiment.states.map((state, index) => (
+      <section data-condition={index} id={`condition-${index}`}>
+        <h3>{state.label}</h3>
+        {state.image && <Picture date={date} picture={state.image} class="experiment-image" />}
+        {experiment.kind === 'bars' && (
+          <dl class="bars" aria-label={`${state.label}的数据`}>
+            {experiment.categories.map((category, valueIndex) => {
+              const value = experiment.states[index].values[valueIndex];
+              return (
+                <div class="bar-row">
+                  <dt>{category}</dt>
+                  <dd>
+                    <span class="bar-track" aria-hidden="true"><span style={`--amount: ${100 * value / experiment.max}%`}></span></span>
+                    <span>{value} {experiment.unit}</span>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        )}
+        <p class="observation">{state.observation}</p>
+      </section>
+    ))}
+  </div>
+  <details>
+    <summary>展开实验解释</summary>
+    <p>{experiment.explanation}</p>
+  </details>
+</section>
+
+<script>
+  for (const experiment of document.querySelectorAll('[data-experiment]')) {
+    const controls = experiment.querySelector<HTMLFieldSetElement>('fieldset');
+    const panels = experiment.querySelectorAll<HTMLElement>('[data-condition]');
+    if (!controls) continue;
+
+    const select = (value: string) => {
+      for (const panel of panels) panel.hidden = panel.dataset.condition !== value;
+    };
+    controls.addEventListener('change', (event) => {
+      if (event.target instanceof HTMLInputElement) select(event.target.value);
+    });
+    select(controls.querySelector<HTMLInputElement>(':checked')?.value ?? '0');
+    controls.hidden = false;
+  }
+</script>

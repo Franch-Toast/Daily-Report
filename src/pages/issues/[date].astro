@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Experiment from '../../components/Experiment.astro';
+import InteractiveExperiment from '../../components/InteractiveExperiment.astro';
+import Picture from '../../components/Picture.astro';
+import Quiz from '../../components/Quiz.astro';
+import { listIssues } from '../../lib/issues';
+import { formatFullDate, imagePath, issuePath, sitePath } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const issues = await listIssues();
+  return issues.map((issue, index) => ({
+    params: { date: issue.data.date },
+    props: { issue, previous: issues[index + 1] },
+  }));
+}
+
+interface Props {
+  issue: CollectionEntry<'issues'>;
+  previous?: CollectionEntry<'issues'>;
+}
+
+const { issue, previous } = Astro.props;
+const { data } = issue;
+const { Content } = await render(issue);
+---
+<Base title={data.title} section="today" description={data.summary} image={imagePath(data.date, data.cover.file)}>
+  <meta slot="head" name="publication-revision" content={process.env.GITHUB_SHA ?? 'local'} />
+  <article class="article">
+    <header class="article-heading">
+      <div class="meta">
+        <time datetime={data.date}>{formatFullDate(data.date)}</time>
+        <span>{data.subject}</span>
+      </div>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </header>
+    <Picture date={data.date} picture={data.cover} class="article-cover" eager />
+    <div class="reading-column">
+      {data.experiment.kind === 'html'
+        ? <InteractiveExperiment date={data.date} experiment={data.experiment} />
+        : <Experiment date={data.date} experiment={data.experiment} />}
+      <div class="prose" id="reading"><Content /></div>
+      <section class="references" aria-labelledby="references-title">
+        <h2 id="references-title">参考来源</h2>
+        <ul>{data.sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
+      </section>
+      <Quiz quiz={data.quiz} />
+      <nav class="article-nav" aria-label="继续阅读">
+        <a href={sitePath('archive/')}>← 往期</a>
+        {previous && <a href={issuePath(previous.data.date)}>上一篇 · {previous.data.title}</a>}
+      </nav>
+    </div>
+  </article>
+</Base>

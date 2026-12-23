@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatFullDate, issuePath } from '../lib/paths';
+
+interface Props {
+  issues: CollectionEntry<'issues'>[];
+}
+
+const { issues } = Astro.props;
+---
+<ul class="issue-list" data-issue-list>
+  {issues.map(({ data }) => (
+    <li data-keywords={`${data.title} ${data.concept} ${data.subject} ${data.date}`}>
+      <a class="issue-row" href={issuePath(data.date)}>
+        <time datetime={data.date}>{formatFullDate(data.date)}</time>
+        <strong>{data.title}</strong>
+        <span class="issue-concept">{data.concept}</span>
+        <span aria-hidden="true" class="issue-arrow">→</span>
+      </a>
+    </li>
+  ))}
+</ul>

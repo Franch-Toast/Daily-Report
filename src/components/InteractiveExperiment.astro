@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { loadInteraction } from '../lib/issues';
+
+type Experiment = Extract<CollectionEntry<'issues'>['data']['experiment'], { kind: 'html' }>;
+interface Props {
+  date: string;
+  experiment: Experiment;
+}
+
+const { date, experiment } = Astro.props;
+const fragment = await loadInteraction(date);
+const document = `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: #202922; background: #faf9f3; font: 16px/1.6 system-ui, sans-serif; }
+    .interaction-content { display: flow-root; padding: 1rem; }
+    img, canvas, svg, video { max-width: 100%; }
+    button, select, input { font: inherit; }
+    :focus-visible { outline: 2px solid #284a38; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="interaction-content">${fragment}</main>
+  <script>
+    const content = document.querySelector('.interaction-content');
+    const reportSize = () => parent.postMessage({
+      type: 'boundary-notes-interaction-size',
+      height: Math.ceil(content.getBoundingClientRect().height)
+    }, '*');
+    addEventListener('message', (event) => {
+      if (event.source === parent && event.data === 'boundary-notes-measure') reportSize();
+    });
+    new ResizeObserver(reportSize).observe(content);
+    reportSize();
+  </script>
+</body>
+</html>`;
+---
+<section class="experiment" id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">{experiment.title}</h2>
+  <p>{experiment.prompt}</p>
+  <template data-interaction>
+    <iframe
+      class="interactive-frame"
+      title={experiment.title}
+      sandbox="allow-scripts"
+      referrerpolicy="no-referrer"
+      srcdoc={document}
+    ></iframe>
+  </template>
+  <details>
+    <summary>看结果与解释</summary>
+    <p>{experiment.fallback}</p>
+    <p>{experiment.explanation}</p>
+  </details>
+</section>
+
+<script>
+  const frames: HTMLIFrameElement[] = [];
+  const measure = (frame: HTMLIFrameElement) => frame.contentWindow?.postMessage('boundary-notes-measure', '*');
+
+  window.addEventListener('message', (event) => {
+    const data = event.data;
+    if (event.origin !== 'null' || data?.type !== 'boundary-notes-interaction-size' ||
+        typeof data.height !== 'number' || !Number.isFinite(data.height)) return;
+    const frame = frames.find((item) => item.contentWindow === event.source);
+    if (frame) frame.style.height = `${Math.max(120, Math.min(1200, Math.ceil(data.height)))}px`;
+  });
+
+  for (const template of document.querySelectorAll<HTMLTemplateElement>('template[data-interaction]')) {
+    const fragment = template.content.cloneNode(true) as DocumentFragment;
+    const frame = fragment.querySelector('iframe');
+    if (!frame) continue;
+    frames.push(frame);
+    frame.addEventListener('load', () => measure(frame));
+    template.replaceWith(fragment);
+  }
+</script>

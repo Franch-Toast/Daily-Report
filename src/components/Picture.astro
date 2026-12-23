@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { imagePath } from '../lib/paths';
+
+interface Props {
+  date: string;
+  picture: CollectionEntry<'issues'>['data']['cover'];
+  class?: string;
+  eager?: boolean;
+}
+
+const { date, picture, class: className, eager = false } = Astro.props;
+---
+<figure class={className}>
+  <img src={imagePath(date, picture.file)} alt={picture.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <figcaption>
+    {picture.url ? <a href={picture.url}>{picture.credit}</a> : picture.credit}
+  </figcaption>
+</figure>
