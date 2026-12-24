@@ -1,0 +1,24 @@
+<div class="retry-sim">
+  <div class="controls">
+    <label>故障发生在哪里
+      <select id="fault">
+        <option value="ack-lost" selected>回执丢失（其实已执行）</option>
+        <option value="request-lost">请求未送达（什么都没发生）</option>
+      </select>
+    </label>
+    <label>超时后的策略
+      <select id="strategy">
+        <option value="same-key" selected>同键重试</option>
+        <option value="new-key">换新键重试</option>
+        <option value="no-retry">不重试</option>
+      </select>
+    </label>
+    <button type="button" id="run">运行一次逻辑操作</button>
+  </div>
+  <ol class="log" id="log" aria-live="polite"></ol>
+  <p class="readout" aria-live="polite">
+    <span>发出的请求 <strong id="attempts">—</strong></span>
+    <span>实际副作用 <strong id="effects">—</strong></span>
+    <span>发送端结论 <strong id="client-state">尚未运行</strong></span>
+  </p>
+</div>

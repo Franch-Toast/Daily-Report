@@ -1,0 +1,6 @@
+.retry-sim .controls { display: grid; gap: .6rem; }
+.retry-sim label { display: grid; gap: .25rem; font-size: .9rem; }
+.retry-sim select, .retry-sim button { font: inherit; padding: .45rem .6rem; }
+.retry-sim .log { margin: .8rem 0 0; padding-left: 1.4rem; display: grid; gap: .3rem; font-size: .92rem; }
+.retry-sim .readout { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .8rem 0 0; font-size: .9rem; }
+.retry-sim .readout strong { font-variant-numeric: tabular-nums; }
