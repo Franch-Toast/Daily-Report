@@ -1,0 +1,5 @@
+.timeline { display: block; width: 100%; height: auto; aspect-ratio: 820 / 300; border-radius: 4px; }
+.waiting-control { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; margin-top: .65rem; }
+.waiting-control input { grid-column: 1 / -1; width: 100%; }
+.readout { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .25rem 0 0; font-size: .86rem; }
+.readout strong { font-variant-numeric: tabular-nums; }

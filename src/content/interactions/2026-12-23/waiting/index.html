@@ -1,0 +1,12 @@
+<canvas class="timeline" width="820" height="300" aria-label="短间隔与长间隔交替的时间轴，圆点表示随机到达时刻"></canvas>
+<div class="waiting-control">
+  <label for="spread">间隔不均匀程度</label>
+  <output for="spread" id="spread-label">2 与 18 分钟交替</output>
+  <input type="range" id="spread" min="0" max="8" step="0.5" value="8">
+</div>
+<p class="readout" aria-live="polite">
+  <span>平均间隔 <strong id="mean-gap">10.0 分钟</strong></span>
+  <span>落在长间隔 <strong id="long-share"></strong></span>
+  <span>落入间隔平均 <strong id="seen-gap"></strong></span>
+  <span>平均等待 <strong id="mean-wait"></strong></span>
+</p>
