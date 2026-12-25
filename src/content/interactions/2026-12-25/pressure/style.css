@@ -1,0 +1,15 @@
+.pressure-sim { display: grid; gap: .7rem; }
+.pressure-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.pressure-sim input[type="range"] { width: 100%; }
+.pressure-sim .split { display: flex; height: 1.1rem; border: 1px solid var(--line, #ccc); border-radius: 6px; overflow: hidden; }
+.pressure-sim .split-product { background: var(--green, #2e7d5b); }
+.pressure-sim .split-gaming { background: #c0563b; }
+.pressure-sim .split-legend { display: flex; justify-content: space-between; margin: 0; font-size: .88rem; }
+.pressure-sim .bars { display: grid; gap: .45rem; }
+.pressure-sim .bar-row { display: grid; grid-template-columns: 4.2em 1fr 2.6em; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; }
+.pressure-sim .bar-track { height: .95rem; background: var(--wash, #eee); border-radius: 5px; overflow: hidden; }
+.pressure-sim .bar-fill { display: block; height: 100%; }
+.pressure-sim .bar-fill.metric { background: #c0563b; }
+.pressure-sim .bar-fill.value { background: var(--green, #2e7d5b); }
+.pressure-sim .bar-row strong { font-variant-numeric: tabular-nums; text-align: right; }
+.pressure-sim .readout { margin: 0; font-size: .92rem; }

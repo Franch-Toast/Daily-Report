@@ -1,0 +1,15 @@
+<div class="pressure-sim">
+  <label class="slider-row">指标在奖励中的权重 <strong id="weight-label">50%</strong>
+    <input type="range" id="weight" min="0" max="100" step="5" value="50">
+  </label>
+  <div class="split" aria-hidden="true">
+    <div class="split-product" id="split-product"></div>
+    <div class="split-gaming" id="split-gaming"></div>
+  </div>
+  <p class="split-legend"><span>做产品 <strong id="effort-product">—</strong> 份</span><span>刷指标 <strong id="effort-gaming">—</strong> 份</span></p>
+  <div class="bars">
+    <p class="bar-row"><span class="bar-name">指标</span><span class="bar-track"><span class="bar-fill metric" id="bar-metric"></span></span><strong id="value-metric">—</strong></p>
+    <p class="bar-row"><span class="bar-name">真实价值</span><span class="bar-track"><span class="bar-fill value" id="bar-value"></span></span><strong id="value-true">—</strong></p>
+  </div>
+  <p class="readout" id="verdict" aria-live="polite"></p>
+</div>
