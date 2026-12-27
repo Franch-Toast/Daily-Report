@@ -1,0 +1,10 @@
+<div class="shortcut-sim">
+  <label class="slider-row">每小时车流量 <strong id="flow-label">4000 辆</strong>
+    <input type="range" id="flow" min="1000" max="9000" step="500" value="4000">
+  </label>
+  <div class="bars">
+    <p class="bar-row"><span class="bar-name">无捷径</span><span class="bar-track"><span class="bar-fill plain" id="bar-plain"></span></span><strong id="value-plain">—</strong></p>
+    <p class="bar-row"><span class="bar-name">有捷径</span><span class="bar-track"><span class="bar-fill shortcut" id="bar-shortcut"></span></span><strong id="value-shortcut">—</strong></p>
+  </div>
+  <p class="readout" id="verdict" aria-live="polite"></p>
+</div>

@@ -1,0 +1,11 @@
+.shortcut-sim { display: grid; gap: .7rem; }
+.shortcut-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.shortcut-sim input[type="range"] { width: 100%; }
+.shortcut-sim .bars { display: grid; gap: .45rem; }
+.shortcut-sim .bar-row { display: grid; grid-template-columns: 4.2em 1fr 4.6em; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; }
+.shortcut-sim .bar-track { height: .95rem; background: var(--wash, #eee); border-radius: 5px; overflow: hidden; }
+.shortcut-sim .bar-fill { display: block; height: 100%; }
+.shortcut-sim .bar-fill.plain { background: var(--green, #2e7d5b); }
+.shortcut-sim .bar-fill.shortcut { background: #c0563b; }
+.shortcut-sim .bar-row strong { font-variant-numeric: tabular-nums; text-align: right; }
+.shortcut-sim .readout { margin: 0; font-size: .92rem; }
