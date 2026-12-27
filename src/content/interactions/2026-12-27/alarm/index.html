@@ -1,0 +1,10 @@
+<div class="alarm-sim">
+  <label class="slider-row">问题发生率 <strong id="rate-label">0.1%</strong>
+    <input type="range" id="rate" min="0" max="6" step="1" value="0">
+  </label>
+  <div class="bars">
+    <p class="bar-row"><span class="bar-name">真报警</span><span class="bar-track"><span class="bar-fill true" id="bar-true"></span></span><strong id="value-true">—</strong></p>
+    <p class="bar-row"><span class="bar-name">误报警</span><span class="bar-track"><span class="bar-fill false" id="bar-false"></span></span><strong id="value-false">—</strong></p>
+  </div>
+  <p class="readout" id="verdict" aria-live="polite"></p>
+</div>

@@ -1,0 +1,11 @@
+.alarm-sim { display: grid; gap: .7rem; }
+.alarm-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.alarm-sim input[type="range"] { width: 100%; }
+.alarm-sim .bars { display: grid; gap: .45rem; }
+.alarm-sim .bar-row { display: grid; grid-template-columns: 4.2em 1fr 4.6em; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; }
+.alarm-sim .bar-track { height: .95rem; background: var(--wash, #eee); border-radius: 5px; overflow: hidden; }
+.alarm-sim .bar-fill { display: block; height: 100%; }
+.alarm-sim .bar-fill.true { background: #c0563b; }
+.alarm-sim .bar-fill.false { background: #8a8f98; }
+.alarm-sim .bar-row strong { font-variant-numeric: tabular-nums; text-align: right; }
+.alarm-sim .readout { margin: 0; font-size: .92rem; }
