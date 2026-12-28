@@ -1,0 +1,9 @@
+.curve-sim { display: grid; gap: .7rem; }
+.curve-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.curve-sim input[type="range"] { width: 100%; }
+.curve-sim svg { width: 100%; height: auto; display: block; }
+.curve-sim .axis { stroke: var(--line, #ccc); stroke-width: 1; }
+.curve-sim #curve-line { stroke: #c0563b; stroke-width: 2.5; }
+.curve-sim #curve-marker { fill: #c0563b; stroke: var(--paper, #fff); stroke-width: 2; }
+.curve-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.curve-sim .readout { margin: 0; font-size: .92rem; }

@@ -1,0 +1,19 @@
+<div class="curve-sim">
+  <label class="slider-row">平均利用率 <strong id="util-label">80%</strong>
+    <input type="range" id="util" min="0" max="6" step="1" value="2">
+  </label>
+  <svg id="curve-chart" viewBox="0 0 320 190" role="img" aria-label="利用率与平均等待倍数的曲线，纵轴为对数刻度">
+    <line x1="38" y1="160" x2="308" y2="160" class="axis"></line>
+    <line x1="38" y1="14" x2="38" y2="160" class="axis"></line>
+    <polyline id="curve-line" fill="none"></polyline>
+    <circle id="curve-marker" r="5"></circle>
+    <text x="38" y="176" class="tick">40%</text>
+    <text x="150" y="176" class="tick">70%</text>
+    <text x="238" y="176" class="tick">90%</text>
+    <text x="292" y="176" class="tick">99%</text>
+    <text x="4" y="145" class="tick">1倍</text>
+    <text x="0" y="81" class="tick">10倍</text>
+    <text x="0" y="20" class="tick">100倍</text>
+  </svg>
+  <p class="readout" id="curve-verdict" aria-live="polite"></p>
+</div>
