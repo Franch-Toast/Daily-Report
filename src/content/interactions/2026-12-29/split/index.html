@@ -1,0 +1,13 @@
+<div class="split-sim">
+  <label class="slider-row">拆分块数 <strong id="split-label">1 块</strong>
+    <input type="range" id="split" min="0" max="3" step="1" value="0">
+  </label>
+  <div id="split-grid" aria-hidden="true"></div>
+  <svg id="split-chart" viewBox="0 0 320 64" role="img" aria-label="拆分后总表面积的条形图">
+    <text x="0" y="24" class="row-label">总表面积</text>
+    <rect id="bar-split" x="58" y="10" height="18" width="10"></rect>
+    <text id="val-split" x="72" y="24" class="val"></text>
+    <text x="58" y="50" class="tick">总体积始终是 1000 立方厘米；方块图为示意</text>
+  </svg>
+  <p class="readout" id="split-verdict" aria-live="polite"></p>
+</div>

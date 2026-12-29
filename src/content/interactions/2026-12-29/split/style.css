@@ -1,0 +1,11 @@
+.split-sim { display: grid; gap: .7rem; }
+.split-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.split-sim input[type="range"] { width: 100%; }
+.split-sim #split-grid { display: grid; gap: 3px; width: 150px; height: 150px; margin: 0 auto; }
+.split-sim #split-grid span { background: #a8c3cf; border: 1px solid #5b7f8f; border-radius: 2px; }
+.split-sim svg { width: 100%; height: auto; display: block; }
+.split-sim .row-label { font-size: 11px; fill: var(--ink, #333); }
+.split-sim .val { font-size: 12px; font-weight: 700; fill: var(--ink, #333); }
+.split-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.split-sim #bar-split { fill: #5b7f8f; }
+.split-sim .readout { margin: 0; font-size: .92rem; }

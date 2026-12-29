@@ -1,0 +1,18 @@
+<div class="cube-sim">
+  <label class="slider-row">边长放大倍数 <strong id="scale-label">2 倍</strong>
+    <input type="range" id="scale" min="0" max="4" step="1" value="1">
+  </label>
+  <svg id="cube-chart" viewBox="0 0 320 132" role="img" aria-label="边长、表面积、体积放大倍数的条形图，横轴为对数刻度">
+    <text x="0" y="24" class="row-label">边长</text>
+    <rect id="bar-side" x="52" y="10" height="18" width="10"></rect>
+    <text id="val-side" x="66" y="24" class="val"></text>
+    <text x="0" y="64" class="row-label">表面积</text>
+    <rect id="bar-area" x="52" y="50" height="18" width="10"></rect>
+    <text id="val-area" x="66" y="64" class="val"></text>
+    <text x="0" y="104" class="row-label">体积·重量</text>
+    <rect id="bar-vol" x="52" y="90" height="18" width="10"></rect>
+    <text id="val-vol" x="66" y="104" class="val"></text>
+    <text x="52" y="126" class="tick">条长按对数刻度：每格代表放大十倍</text>
+  </svg>
+  <p class="readout" id="cube-verdict" aria-live="polite"></p>
+</div>

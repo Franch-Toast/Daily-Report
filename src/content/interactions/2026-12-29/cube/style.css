@@ -1,0 +1,11 @@
+.cube-sim { display: grid; gap: .7rem; }
+.cube-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.cube-sim input[type="range"] { width: 100%; }
+.cube-sim svg { width: 100%; height: auto; display: block; }
+.cube-sim .row-label { font-size: 11px; fill: var(--ink, #333); }
+.cube-sim .val { font-size: 12px; font-weight: 700; fill: var(--ink, #333); }
+.cube-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.cube-sim #bar-side { fill: #7a9e7e; }
+.cube-sim #bar-area { fill: #d9a441; }
+.cube-sim #bar-vol { fill: #c0563b; }
+.cube-sim .readout { margin: 0; font-size: .92rem; }
