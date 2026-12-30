@@ -1,0 +1,13 @@
+<div class="fold-sim">
+  <label class="slider-row">真实频率（每秒采样 10 次） <strong id="fold-label">9 赫兹</strong>
+    <input type="range" id="fold" min="0" max="6" step="1" value="2">
+  </label>
+  <svg id="fold-chart" viewBox="0 0 320 150" role="img" aria-label="真实波形、采样点与采样点呈现出的慢波">
+    <line x1="8" y1="70" x2="312" y2="70" class="axis"></line>
+    <polyline id="fold-true" fill="none" points=""></polyline>
+    <polyline id="fold-alias" fill="none" points=""></polyline>
+    <g id="fold-dots"></g>
+    <text x="8" y="140" class="tick">横轴为 1 秒；圆点为每 0.1 秒一个采样点</text>
+  </svg>
+  <p class="readout" id="fold-verdict" aria-live="polite"></p>
+</div>

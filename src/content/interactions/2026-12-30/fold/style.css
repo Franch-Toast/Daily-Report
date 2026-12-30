@@ -1,0 +1,10 @@
+.fold-sim { display: grid; gap: .7rem; }
+.fold-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.fold-sim input[type="range"] { width: 100%; }
+.fold-sim svg { width: 100%; height: auto; display: block; }
+.fold-sim .axis { stroke: var(--line, #ccc); stroke-width: 1; }
+.fold-sim #fold-true { stroke: #b9c4bb; stroke-width: 1.4; }
+.fold-sim #fold-alias { stroke: #c0563b; stroke-width: 2; stroke-dasharray: 5 3; }
+.fold-sim #fold-dots circle { fill: #2f5d3a; }
+.fold-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.fold-sim .readout { margin: 0; font-size: .92rem; }

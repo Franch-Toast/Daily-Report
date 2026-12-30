@@ -1,0 +1,14 @@
+<div class="monitor-sim">
+  <div class="method-row" role="group" aria-label="观察方式">
+    <button type="button" data-method="instant" aria-pressed="true">每 10 分钟瞬时值</button>
+    <button type="button" data-method="max" aria-pressed="false">每 10 分钟最大值</button>
+    <button type="button" data-method="mean" aria-pressed="false">每 10 分钟平均值</button>
+    <button type="button" data-method="minute" aria-pressed="false">每 1 分钟瞬时值</button>
+  </div>
+  <svg id="monitor-chart" viewBox="0 0 320 150" role="img" aria-label="60 分钟负载与所选观察方式记录到的数值">
+    <polyline id="monitor-true" fill="none" points=""></polyline>
+    <g id="monitor-bars"></g>
+    <text x="8" y="140" class="tick">横轴为 60 分钟；浅色线为真实负载（基线 20，第 23–27 分钟为 90）</text>
+  </svg>
+  <p class="readout" id="monitor-verdict" aria-live="polite"></p>
+</div>
