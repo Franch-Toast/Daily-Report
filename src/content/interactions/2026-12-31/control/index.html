@@ -1,0 +1,16 @@
+<div class="control-sim">
+  <div class="method-row" role="group" aria-label="干预的真实效果">
+    <button type="button" data-effect="0" aria-pressed="true">真实效果 0</button>
+    <button type="button" data-effect="5" aria-pressed="false">真实效果 +5</button>
+    <button type="button" data-effect="10" aria-pressed="false">真实效果 +10</button>
+  </div>
+  <svg id="control-chart" viewBox="0 0 320 160" role="img" aria-label="第一次平均、未干预组与干预组下一次平均的柱状图">
+    <line x1="16" y1="30" x2="304" y2="30" class="mean-line"></line>
+    <text x="304" y="24" class="tick" text-anchor="end">平均 100</text>
+    <g id="control-bars"></g>
+    <text x="66" y="150" class="tick" text-anchor="middle">第一次（两组）</text>
+    <text x="160" y="150" class="tick" text-anchor="middle">未干预组下一次</text>
+    <text x="254" y="150" class="tick" text-anchor="middle">干预组下一次</text>
+  </svg>
+  <p class="readout" id="control-verdict" aria-live="polite"></p>
+</div>

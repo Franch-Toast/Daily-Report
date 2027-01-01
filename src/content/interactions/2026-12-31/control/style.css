@@ -1,0 +1,12 @@
+.control-sim { display: grid; gap: .7rem; }
+.control-sim .method-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.control-sim button { font-size: .85rem; padding: .35rem .6rem; border-radius: 999px; border: 1px solid var(--line, #ccc); background: var(--wash, #f4f1ea); color: var(--ink, #333); cursor: pointer; }
+.control-sim button[aria-pressed="true"] { background: #2f5d3a; border-color: #2f5d3a; color: #fff; }
+.control-sim svg { width: 100%; height: auto; display: block; }
+.control-sim .mean-line { stroke: var(--muted, #888); stroke-width: 1; stroke-dasharray: 5 4; }
+.control-sim #control-bars rect.base { fill: #c0563b; opacity: .85; }
+.control-sim #control-bars rect.control { fill: #9db3a1; }
+.control-sim #control-bars rect.treated { fill: #2f5d3a; }
+.control-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.control-sim .value { font-size: 13px; font-weight: 700; fill: var(--ink, #333); }
+.control-sim .readout { margin: 0; font-size: .92rem; }

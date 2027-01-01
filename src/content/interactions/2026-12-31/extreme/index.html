@@ -1,0 +1,19 @@
+<div class="extreme-sim">
+  <label class="slider-row">第一次读数（平均 100，相关系数 0.5） <strong id="extreme-label">70</strong>
+    <input type="range" id="extreme" min="60" max="140" step="10" value="70">
+  </label>
+  <svg id="extreme-chart" viewBox="0 0 320 130" role="img" aria-label="第一次读数与下一次期望值在数轴上的位置">
+    <line x1="20" y1="62" x2="300" y2="62" class="axis"></line>
+    <line id="extreme-mean" x1="160" y1="18" x2="160" y2="92" class="mean-line"></line>
+    <line id="extreme-dev" x1="76" y1="40" x2="160" y2="40" class="dev-line"></line>
+    <line id="extreme-kept" x1="118" y1="84" x2="160" y2="84" class="kept-line"></line>
+    <circle id="extreme-first" cx="76" cy="62" r="7" class="first-dot"></circle>
+    <circle id="extreme-next" cx="118" cy="62" r="7" class="next-dot"></circle>
+    <text x="160" y="14" class="tick" text-anchor="middle">平均 100</text>
+    <text id="extreme-first-label" x="76" y="34" class="tick" text-anchor="middle">第一次 70</text>
+    <text id="extreme-next-label" x="118" y="106" class="tick" text-anchor="middle">下一次预期 85</text>
+    <text x="20" y="124" class="tick">60</text>
+    <text x="292" y="124" class="tick">140</text>
+  </svg>
+  <p class="readout" id="extreme-verdict" aria-live="polite"></p>
+</div>

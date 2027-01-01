@@ -1,0 +1,12 @@
+.extreme-sim { display: grid; gap: .7rem; }
+.extreme-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.extreme-sim input[type="range"] { width: 100%; }
+.extreme-sim svg { width: 100%; height: auto; display: block; }
+.extreme-sim .axis { stroke: var(--line, #ccc); stroke-width: 1.5; }
+.extreme-sim .mean-line { stroke: var(--muted, #888); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.extreme-sim .dev-line { stroke: #c0563b; stroke-width: 3; }
+.extreme-sim .kept-line { stroke: #2f5d3a; stroke-width: 3; }
+.extreme-sim .first-dot { fill: #c0563b; }
+.extreme-sim .next-dot { fill: #2f5d3a; }
+.extreme-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.extreme-sim .readout { margin: 0; font-size: .92rem; }
