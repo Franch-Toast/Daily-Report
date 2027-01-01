@@ -1,0 +1,9 @@
+.stake-sim { display: grid; gap: .7rem; }
+.stake-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.stake-sim input[type="range"] { width: 100%; }
+.stake-sim svg { width: 100%; height: auto; display: block; }
+.stake-sim .zero-line { stroke: var(--muted, #888); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.stake-sim .curve { stroke: #2f5d3a; stroke-width: 2.5; }
+.stake-sim .dot { fill: #c0563b; }
+.stake-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.stake-sim .readout { margin: 0; font-size: .92rem; }

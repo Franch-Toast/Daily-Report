@@ -1,0 +1,9 @@
+.rounds-sim { display: grid; gap: .7rem; }
+.rounds-sim .slider-row { display: grid; gap: .3rem; font-size: .92rem; }
+.rounds-sim input[type="range"] { width: 100%; }
+.rounds-sim svg { width: 100%; height: auto; display: block; }
+.rounds-sim .mean-bar { fill: #c0563b; }
+.rounds-sim .typical-bar { fill: #2f5d3a; }
+.rounds-sim .start-line { stroke: var(--muted, #888); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.rounds-sim .tick { font-size: 10px; fill: var(--muted, #777); }
+.rounds-sim .readout { margin: 0; font-size: .92rem; }

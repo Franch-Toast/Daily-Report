@@ -1,0 +1,17 @@
+<div class="stake-sim">
+  <label class="slider-row">每轮投入当前财富的比例 <strong id="stake-label">100%</strong>
+    <input type="range" id="stake" min="0" max="100" step="5" value="100">
+  </label>
+  <svg id="stake-chart" viewBox="0 0 320 160" role="img" aria-label="典型路径每轮增长随投入比例变化的曲线，25% 处最高，50% 后转负">
+    <line x1="36" y1="78" x2="306" y2="78" class="zero-line"></line>
+    <text x="2" y="82" class="tick">0%</text>
+    <polyline id="stake-curve" class="curve" fill="none"></polyline>
+    <circle id="stake-dot" r="5" class="dot"></circle>
+    <text id="stake-peak" class="tick" text-anchor="middle">最高点 25%</text>
+    <text x="36" y="150" class="tick">投入 0%</text>
+    <text x="171" y="150" class="tick" text-anchor="middle">50%</text>
+    <text x="306" y="150" class="tick" text-anchor="end">100%</text>
+    <text x="36" y="16" class="tick">典型增长 / 轮</text>
+  </svg>
+  <p class="readout" id="stake-verdict" aria-live="polite"></p>
+</div>

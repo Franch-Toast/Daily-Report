@@ -1,0 +1,20 @@
+<div class="rounds-sim">
+  <label class="slider-row">轮数（起始 100 元，全额投入） <strong id="rounds-label">10</strong>
+    <input type="range" id="rounds" min="0" max="4" step="1" value="1">
+  </label>
+  <svg id="rounds-chart" viewBox="0 0 320 150" role="img" aria-label="系综平均与典型路径随轮数变化的对数刻度条形图">
+    <text x="0" y="34" class="tick">系综平均</text>
+    <rect id="rounds-mean-bar" x="62" y="22" width="60" height="16" class="mean-bar"></rect>
+    <text id="rounds-mean-label" x="128" y="34" class="tick"></text>
+    <text x="0" y="74" class="tick">典型路径</text>
+    <rect id="rounds-typical-bar" x="62" y="62" width="60" height="16" class="typical-bar"></rect>
+    <text id="rounds-typical-label" x="128" y="74" class="tick"></text>
+    <line id="rounds-start" x1="168" y1="14" x2="168" y2="92" class="start-line"></line>
+    <text id="rounds-start-label" x="168" y="108" class="tick" text-anchor="middle">起始 100 元</text>
+    <text x="62" y="128" class="tick">0.1</text>
+    <text x="168" y="128" class="tick" text-anchor="middle">100</text>
+    <text x="306" y="128" class="tick" text-anchor="end">100000</text>
+    <text x="62" y="144" class="tick">金额（元，对数刻度，每格 10 倍）</text>
+  </svg>
+  <p class="readout" id="rounds-verdict" aria-live="polite"></p>
+</div>
